@@ -47,9 +47,9 @@ class Sale extends Model
     public function paymentMethodLabel(): string
     {
         return match ($this->payment_method) {
-            'card' => 'Card',
-            'digital' => 'QR / E-Wallet',
-            default => 'Cash',
+            'card' => __('Card'),
+            'digital' => __('QR / E-Wallet'),
+            default => __('Cash'),
         };
     }
 

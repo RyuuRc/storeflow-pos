@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,7 +36,7 @@
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                    <i class="bi bi-box-arrow-right"></i> {{ __('Sign Out') }}
                 </button>
             </form>
         </div>
@@ -60,7 +60,7 @@
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="btn btn-outline-light btn-sm w-100">
-                        <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                        <i class="bi bi-box-arrow-right me-1"></i> {{ __('Sign Out') }}
                     </button>
                 </form>
             </div>
@@ -81,12 +81,13 @@
                     @endif
                 </div>
             </div>
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2 gap-md-3">
                 <span class="text-muted small d-none d-md-inline">
-                    <i class="bi bi-calendar3 me-1"></i>{{ now()->format('l, M d, Y') }}
+                    <i class="bi bi-calendar3 me-1"></i>{{ now()->translatedFormat('l, M d, Y') }}
                 </span>
+                @include('layouts.partials.language-switcher')
                 <a href="{{ route('pos.index') }}" class="btn btn-sm btn-sf-primary d-none d-sm-inline-flex align-items-center gap-1">
-                    <i class="bi bi-cart-plus"></i> New Sale
+                    <i class="bi bi-cart-plus"></i> {{ __('New Sale') }}
                 </a>
             </div>
         </header>
@@ -110,7 +111,7 @@
 
             @if ($errors->any())
                 <div class="alert alert-danger alert-dismissible fade show no-print" role="alert">
-                    <div class="fw-semibold mb-1"><i class="bi bi-exclamation-circle-fill me-1"></i> Please fix the following issues:</div>
+                    <div class="fw-semibold mb-1"><i class="bi bi-exclamation-circle-fill me-1"></i> {{ __('Please fix the following issues:') }}</div>
                     <ul class="mb-0 ps-3 small">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>

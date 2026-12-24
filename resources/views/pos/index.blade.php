@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Point of Sale')
-@section('page-title', 'Point of Sale')
-@section('page-subtitle', 'Ring up items, apply discounts, and issue receipts')
+@section('title', __('Point of Sale'))
+@section('page-title', __('Point of Sale'))
+@section('page-subtitle', __('Ring up items, apply discounts, and issue receipts'))
 
 @section('content')
 <div class="row g-4">
@@ -14,17 +14,17 @@
                     <div class="col-12 col-md-7">
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
-                            <input type="text" id="posSearchInput" value="{{ $search }}" class="form-control" placeholder="Search product name or SKU...">
+                            <input type="text" id="posSearchInput" value="{{ $search }}" class="form-control" placeholder="{{ __('Search product name or SKU...') }}">
                         </div>
                     </div>
                     <div class="col-12 col-md-5 text-md-end">
-                        <span class="text-muted small">Showing <strong id="visibleCount">{{ $products->count() }}</strong> active item(s)</span>
+                        <span class="text-muted small">{{ __('Showing') }} <strong id="visibleCount">{{ $products->count() }}</strong> {{ __('active item(s)') }}</span>
                     </div>
                 </div>
 
                 <div class="d-flex flex-wrap gap-2" id="categoryFilterPills">
                     <button type="button" class="btn btn-sm btn-sf-primary category-pill active" data-category="all">
-                        All Categories
+                        {{ __('All Categories') }}
                     </button>
                     @foreach ($categories as $category)
                         <button type="button" class="btn btn-sm btn-outline-secondary category-pill" data-category="{{ $category->id }}">
@@ -63,7 +63,7 @@
                             <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between">
                                 <div>
                                     <div class="fw-bold text-dark">{{ auth()->user()->formatMoney($item->price) }}</div>
-                                    <div class="small text-muted">Stock: <span class="fw-semibold">{{ $item->stock }}</span></div>
+                                    <div class="small text-muted">{{ __('Stock') }}: <span class="fw-semibold">{{ $item->stock }}</span></div>
                                 </div>
                                 <button
                                     type="button"
@@ -74,7 +74,7 @@
                                     data-stock="{{ $item->stock }}"
                                     @disabled(! $isAvailable)
                                 >
-                                    <i class="bi bi-plus-lg"></i> Add
+                                    <i class="bi bi-plus-lg"></i> {{ __('Add') }}
                                 </button>
                             </div>
                         </div>
@@ -83,7 +83,7 @@
             @empty
                 <div class="col-12">
                     <div class="alert alert-info mb-0">
-                        No active products yet. <a href="{{ route('products.create') }}" class="alert-link">Add your first product</a> to start selling.
+                        {{ __('No active products yet.') }} <a href="{{ route('products.create') }}" class="alert-link">{{ __('Add your first product') }}</a>
                     </div>
                 </div>
             @endforelse
@@ -94,9 +94,9 @@
     <div class="col-12 col-lg-5 col-xl-4">
         <div class="card card-sf sticky-lg-top" style="top: 76px;">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                <h2 class="h6 fw-bold mb-0"><i class="bi bi-cart3 me-2 text-primary"></i>Current Order</h2>
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-cart3 me-2 text-primary"></i>{{ __('Current Order') }}</h2>
                 <button type="button" id="clearCartBtn" class="btn btn-sm btn-outline-danger d-none">
-                    <i class="bi bi-trash"></i> Clear
+                    <i class="bi bi-trash"></i> {{ __('Clear') }}
                 </button>
             </div>
 
@@ -107,16 +107,16 @@
                 <div class="card-body">
                     <div id="cartEmptyState" class="text-center text-muted py-4">
                         <i class="bi bi-basket fs-2 d-block mb-2 opacity-50"></i>
-                        <div class="small">Your cart is empty.<br>Click <strong>Add</strong> on any product to start.</div>
+                        <div class="small">{{ __('Your cart is empty.') }}<br>{{ __('Click Add on any product to start.') }}</div>
                     </div>
 
                     <div id="cartItemsContainer" class="d-none mb-3" style="max-height: 260px; overflow-y: auto;">
                         <table class="table table-sm align-middle mb-0 small">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Item</th>
-                                    <th class="text-center" style="width: 105px;">Qty</th>
-                                    <th class="text-end">Subtotal</th>
+                                    <th>{{ __('Item') }}</th>
+                                    <th class="text-center" style="width: 105px;">{{ __('Qty') }}</th>
+                                    <th class="text-end">{{ __('Subtotal') }}</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -127,13 +127,13 @@
                     <hr class="my-3">
 
                     <div class="d-flex justify-content-between small mb-2">
-                        <span class="text-muted">Subtotal</span>
+                        <span class="text-muted">{{ __('Subtotal') }}</span>
                         <span class="fw-semibold" id="summarySubtotal"></span>
                     </div>
 
                     <div class="row g-2 align-items-center mb-2">
                         <div class="col-6">
-                            <label for="discountPercent" class="form-label small text-muted mb-0">Discount (%)</label>
+                            <label for="discountPercent" class="form-label small text-muted mb-0">{{ __('Discount (%)') }}</label>
                         </div>
                         <div class="col-6">
                             <div class="input-group input-group-sm">
@@ -144,78 +144,78 @@
                     </div>
 
                     <div class="d-flex justify-content-between small mb-2">
-                        <span class="text-muted">Discount Amount</span>
+                        <span class="text-muted">{{ __('Discount Amount') }}</span>
                         <span class="text-danger fw-semibold" id="summaryDiscount"></span>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center py-2 px-3 rounded-3 bg-light mb-3">
-                        <span class="fw-bold">Total Due</span>
+                        <span class="fw-bold">{{ __('Total Due') }}</span>
                         <span class="h5 fw-bold text-primary mb-0" id="summaryTotal"></span>
                     </div>
 
                     {{-- Payment Method --}}
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small">Payment Method</label>
+                        <label class="form-label fw-semibold small">{{ __('Payment Method') }}</label>
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="payment_method" id="methodCash" value="cash" @checked(old('payment_method', 'cash') === 'cash')>
                             <label class="btn btn-outline-secondary btn-sm" for="methodCash">
-                                <i class="bi bi-cash-stack me-1"></i> Cash
+                                <i class="bi bi-cash-stack me-1"></i> {{ __('Cash') }}
                             </label>
 
                             <input type="radio" class="btn-check" name="payment_method" id="methodCard" value="card" @checked(old('payment_method') === 'card')>
                             <label class="btn btn-outline-secondary btn-sm" for="methodCard">
-                                <i class="bi bi-credit-card me-1"></i> Card
+                                <i class="bi bi-credit-card me-1"></i> {{ __('Card') }}
                             </label>
 
                             <input type="radio" class="btn-check" name="payment_method" id="methodDigital" value="digital" @checked(old('payment_method') === 'digital')>
                             <label class="btn btn-outline-secondary btn-sm" for="methodDigital">
-                                <i class="bi bi-qr-code-scan me-1"></i> QR / Wallet
+                                <i class="bi bi-qr-code-scan me-1"></i> {{ __('QR / Wallet') }}
                             </label>
                         </div>
                     </div>
 
                     {{-- Cash Section --}}
                     <div id="cashSection" class="mb-3">
-                        <label for="amountPaid" class="form-label fw-semibold small">Cash Tendered ({{ auth()->user()->currencySymbol() }})</label>
+                        <label for="amountPaid" class="form-label fw-semibold small">{{ __('Cash Tendered') }} ({{ auth()->user()->currencySymbol() }})</label>
                         <input type="number" id="amountPaid" name="amount_paid" value="{{ old('amount_paid', 0) }}" min="0" step="0.01" class="form-control mb-2">
 
                         <div class="d-flex flex-wrap gap-1 mb-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="exact">Exact</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="round10">Next 10</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="round50">Next 50</button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="round100">Next 100</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="exact">{{ __('Exact') }}</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="round10">{{ __('Next 10') }}</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="round50">{{ __('Next 50') }}</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm quick-cash-btn" data-mode="round100">{{ __('Next 100') }}</button>
                         </div>
 
                         <div class="d-flex justify-content-between small p-2 rounded border bg-white">
-                            <span class="text-muted">Change</span>
+                            <span class="text-muted">{{ __('Change') }}</span>
                             <span class="fw-bold" id="summaryChange"></span>
                         </div>
                         <div id="cashWarning" class="text-danger small mt-1 d-none">
-                            <i class="bi bi-exclamation-circle me-1"></i> Amount tendered is less than total due.
+                            <i class="bi bi-exclamation-circle me-1"></i> {{ __('Amount tendered is less than total due.') }}
                         </div>
                     </div>
 
                     {{-- Card / Digital Confirmation --}}
                     <div id="digitalSection" class="mb-3 d-none">
                         <div class="p-3 rounded-3 border bg-light small">
-                            <div class="fw-semibold mb-1"><i class="bi bi-shield-check me-1"></i> Non-Cash Payment</div>
-                            <p class="text-muted mb-2">Confirm that the customer's card or QR/e-wallet payment succeeded for the exact total amount.</p>
+                            <div class="fw-semibold mb-1"><i class="bi bi-shield-check me-1"></i> {{ __('Non-Cash Payment') }}</div>
+                            <p class="text-muted mb-2">{{ __("Confirm that the customer's card or QR/e-wallet payment succeeded for the exact total amount.") }}</p>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" id="digitalConfirmed" name="digital_confirmed" value="1" @checked(old('digital_confirmed'))>
                                 <label class="form-check-label fw-semibold" for="digitalConfirmed">
-                                    Payment received
+                                    {{ __('Payment received') }}
                                 </label>
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="notes" class="form-label small text-muted mb-1">Order note <span class="fw-normal">(optional)</span></label>
-                        <input type="text" id="notes" name="notes" value="{{ old('notes') }}" class="form-control form-control-sm" placeholder="e.g. Table 4, gift wrap, customer name">
+                        <label for="notes" class="form-label small text-muted mb-1">{{ __('Order note') }} <span class="fw-normal">{{ __('(optional)') }}</span></label>
+                        <input type="text" id="notes" name="notes" value="{{ old('notes') }}" class="form-control form-control-sm">
                     </div>
 
                     <button type="submit" id="checkoutBtn" class="btn btn-sf-primary w-100 py-2 fw-semibold" disabled>
-                        <i class="bi bi-check2-circle me-1"></i> Complete Sale
+                        <i class="bi bi-check2-circle me-1"></i> {{ __('Complete Sale') }}
                     </button>
                 </div>
             </form>

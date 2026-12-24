@@ -89,7 +89,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('products.index')
-            ->with('success', 'Product created successfully.');
+            ->with('success', __('Product created successfully.'));
     }
 
     public function edit(Request $request, Product $product): View
@@ -134,7 +134,7 @@ class ProductController extends Controller
 
         return redirect()
             ->route('products.index')
-            ->with('success', 'Product updated successfully.');
+            ->with('success', __('Product updated successfully.'));
     }
 
     public function destroy(Request $request, Product $product): RedirectResponse
@@ -144,14 +144,14 @@ class ProductController extends Controller
         if ($product->saleItems()->exists()) {
             return redirect()
                 ->route('products.index')
-                ->with('error', 'This product cannot be deleted because it is referenced by existing sales records.');
+                ->with('error', __('This product cannot be deleted because it is referenced by existing sales records.'));
         }
 
         $product->delete();
 
         return redirect()
             ->route('products.index')
-            ->with('success', 'Product deleted successfully.');
+            ->with('success', __('Product deleted successfully.'));
     }
 
     public function updateStock(Request $request, Product $product): RedirectResponse
@@ -166,6 +166,6 @@ class ProductController extends Controller
             'stock' => (int) $validated['stock'],
         ]);
 
-        return back()->with('success', 'Stock for "'.$product->name.'" updated to '.$validated['stock'].'.');
+        return back()->with('success', __('Stock for ":name" updated to :stock.', ['name' => $product->name, 'stock' => $validated['stock']]));
     }
 }

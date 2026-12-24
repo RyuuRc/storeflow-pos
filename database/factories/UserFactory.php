@@ -28,6 +28,7 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'store_name' => fake()->company(),
             'currency_symbol' => '$',
+            'locale' => 'en',
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),

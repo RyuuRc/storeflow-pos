@@ -65,6 +65,7 @@ class CatalogAndSettingsTest extends TestCase
             ->put(route('settings.store.update'), [
                 'store_name' => 'Urban Tote Co.',
                 'currency_symbol' => '£',
+                'locale' => 'en',
             ])
             ->assertRedirect(route('settings.edit'));
 

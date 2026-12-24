@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(255) NOT NULL UNIQUE,
     store_name VARCHAR(120) NULL,
     currency_symbol VARCHAR(8) NOT NULL DEFAULT '$',
+    locale VARCHAR(8) NOT NULL DEFAULT 'en',
     email_verified_at TIMESTAMP NULL,
     password VARCHAR(255) NOT NULL,
     two_factor_secret TEXT NULL,

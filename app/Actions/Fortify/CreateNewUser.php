@@ -26,6 +26,7 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:255'],
             'store_name' => ['nullable', 'string', 'max:120'],
             'currency_symbol' => ['nullable', 'string', Rule::in(['$', '€', '£', '¥', 'Rp'])],
+            'locale' => ['nullable', 'string', Rule::in(['en', 'id', 'ja'])],
             'email' => [
                 'required',
                 'string',
@@ -40,6 +41,7 @@ class CreateNewUser implements CreatesNewUsers
             'name' => $input['name'],
             'store_name' => filled($input['store_name'] ?? null) ? $input['store_name'] : $input['name']."'s Store",
             'currency_symbol' => $input['currency_symbol'] ?? '$',
+            'locale' => $input['locale'] ?? app()->getLocale(),
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
         ]);

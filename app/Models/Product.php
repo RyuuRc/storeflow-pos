@@ -67,10 +67,10 @@ class Product extends Model
     public function stockStatusLabel(): string
     {
         return match ($this->stockStatus()) {
-            'inactive' => 'Inactive',
-            'out_of_stock' => 'Out of Stock',
-            'low_stock' => 'Low Stock',
-            default => 'In Stock',
+            'inactive' => __('Inactive'),
+            'out_of_stock' => __('Out of Stock'),
+            'low_stock' => __('Low Stock'),
+            default => __('In Stock'),
         };
     }
 

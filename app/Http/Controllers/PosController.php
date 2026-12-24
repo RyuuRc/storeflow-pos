@@ -177,6 +177,6 @@ class PosController extends Controller
 
         return redirect()
             ->route('sales.show', $sale)
-            ->with('success', 'Sale '.$sale->invoice_number.' completed successfully! Your receipt is ready.');
+            ->with('success', __('Sale :invoice completed successfully! Your receipt is ready.', ['invoice' => $sale->invoice_number]));
     }
 }
