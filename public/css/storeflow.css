@@ -1,0 +1,117 @@
+:root {
+    --sf-primary: #4f46e5;
+    --sf-primary-dark: #4338ca;
+    --sf-accent: #0ea5e9;
+    --sf-bg: #f4f6fb;
+    --sf-sidebar-bg: #0f172a;
+    --sf-sidebar-surface: #1e293b;
+}
+
+body {
+    background-color: var(--sf-bg);
+    color: #0f172a;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.sf-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--sf-sidebar-bg) 0%, #162036 100%);
+    color: #f8fafc;
+    flex-shrink: 0;
+}
+
+.sf-sidebar .nav-link {
+    color: rgba(226, 232, 240, 0.78);
+    border-radius: 0.55rem;
+    padding: 0.6rem 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sf-sidebar .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sf-sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+.sf-brand-badge {
+    background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+    color: #ffffff;
+}
+
+.btn-sf-primary {
+    background-color: var(--sf-primary);
+    border-color: var(--sf-primary);
+    color: #ffffff;
+}
+
+.btn-sf-primary:hover,
+.btn-sf-primary:focus {
+    background-color: var(--sf-primary-dark);
+    border-color: var(--sf-primary-dark);
+    color: #ffffff;
+}
+
+.btn-sf-outline {
+    border-color: var(--sf-primary);
+    color: var(--sf-primary);
+}
+
+.btn-sf-outline:hover {
+    background-color: var(--sf-primary);
+    border-color: var(--sf-primary);
+    color: #ffffff;
+}
+
+.card-sf {
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 0.85rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.pos-product-card {
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.pos-product-card:hover:not(.pos-disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+    border-color: var(--sf-primary);
+}
+
+.pos-product-card.pos-disabled {
+    opacity: 0.65;
+    background-color: #f8fafc;
+}
+
+.sf-hero {
+    background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.25), transparent 45%),
+                radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.2), transparent 45%),
+                #0f172a;
+    color: #f8fafc;
+}
+
+.sf-auth-bg {
+    background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.35), transparent 45%),
+                radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.28), transparent 45%),
+                #0f172a;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: #ffffff !important;
+    }
+}
