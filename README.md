@@ -6,10 +6,13 @@
 
 Each registered account gets its own completely isolated store workspace — categories, products, stock alerts, POS checkout, receipts, and sales analytics.
 
+**Live Demo:** [https://storeflow-pos.wasmer.app](https://storeflow-pos.wasmer.app)
+
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Database-Supabase%20PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/UI-Bootstrap%205-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Wasmer](https://img.shields.io/badge/Deploy-Wasmer%20Edge-4946DD?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
 
 </div>
@@ -37,21 +40,32 @@ Each registered account gets its own completely isolated store workspace — cat
 | Database | Supabase PostgreSQL (SQLite supported for local dev & tests) |
 | Frontend | Blade, Bootstrap 5, Bootstrap Icons, Chart.js |
 | Testing | PHPUnit 12 (in-memory SQLite) |
+| Deployment | Wasmer Edge (Docker-ready via `Dockerfile`) |
 
 ---
 
+## Demo Accounts
+
+You can register your own store or sign in with either pre-seeded demo store to see multi-tenant data isolation in action:
+
+| Demo Store | Email | Password |
+| --- | --- | --- |
+| Morning Brew Coffee | `alice@storeflow.test` | `password` |
+| Chapter & Page Books | `bob@storeflow.test` | `password` |
+
+---
 ## Getting Started
 
 ### Prerequisites
 
 - **PHP 8.3+** with `pdo_pgsql` (for Supabase) and `pdo_sqlite` (for local testing) enabled in `php.ini`
-- **Composer**
+- **Composer** (platform pinned to PHP `8.3.0` in `composer.json` for broad hosting compatibility)
 - **A free [Supabase](https://supabase.com/) project** (or SQLite for quick local testing)
 
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/RyuuRc/storeflow-pos.git
+git clone [https://github.com/RyuuRc/storeflow-pos.git](https://github.com/RyuuRc/storeflow-pos.git)
 cd storeflow-pos
 composer install
 cp .env.example .env
